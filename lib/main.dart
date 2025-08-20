@@ -53,11 +53,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
   void calculateResult() {
     try {
       String expression = userInput;
-
-      // Replace x with * if needed
       expression = expression.replaceAll('×', '*').replaceAll('÷', '/');
-
-      // Evaluate manually
       double eval = evaluateExpression(expression);
       result = eval.toString();
     } catch (e) {
@@ -66,7 +62,6 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
   }
 
   double evaluateExpression(String expression) {
-    // Simple evaluation using split operators - no external package
     List<String> tokens = expression.split(RegExp(r'(\+|\-|\*|\/)'));
 
     if (tokens.length == 1) return double.tryParse(tokens[0]) ?? 0.0;
